@@ -1260,7 +1260,7 @@ class SceneManager(QtWidgets.QDockWidget):
         if cam is None:
             self.reload_scene()
             cam = self.scene.camera(h)
-        s["camera"].update(handle=h, name=cam["name"] if cam else "")
+        model.point_at(s["camera"], h, cam["name"] if cam else "")
         self.last_sent = [a for a in self.last_sent if a[0] != "camera"] + [
             ("camera", h, bool(s["camera"]["locked"]), int(self.opts().get("viewport_update_type", 0)))
         ]

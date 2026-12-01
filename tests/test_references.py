@@ -61,6 +61,28 @@ class Nodes(unittest.TestCase):
         self.assertEqual(s["objects"]["set"][0]["uid"], "o-1")
 
 
+class AnotherNode(unittest.TestCase):
+    """The camera, sun or dome chosen in a card, or taken by Camera Sync, is not followed back to the one before: the
+    scene is asked by ID first, and the ID was the old node's (the viewport went back to it on the next change)."""
+
+    def test_the_old_id_goes_with_the_old_node(self):
+        s = setup_with_refs()
+        model.point_at(s["camera"], 50, "Cam02")
+        model.point_at(s["sun"], 60, "Sun02")
+        self.assertEqual(model.resolve_query([s])[:2], [[50, "", "Cam02"], [60, "", "Sun02"]])
+
+    def test_the_same_node_keeps_its_id(self):
+        s = setup_with_refs()
+        model.point_at(s["camera"], 10, "Cam01_renamed")
+        c = s["camera"]
+        self.assertEqual((c["handle"], c["name"], c.get("uid")), (10, "Cam01_renamed", "c-1"))
+
+    def test_no_node_keeps_no_id(self):
+        s = setup_with_refs()
+        model.point_at(s["camera"], None, "")
+        self.assertEqual(model.resolve_query([s])[0], [-1, "", ""])
+
+
 class Layers(unittest.TestCase):
     def test_a_renamed_layer_keeps_its_place_in_layers_and_variants(self):
         s = model.empty_setup(1)

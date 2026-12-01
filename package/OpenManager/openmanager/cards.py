@@ -313,9 +313,8 @@ class CameraCard(Card):
         if not s:
             return
         h = self.combo.itemData(i)
-        s["camera"]["handle"] = h
         cam = self.sm.scene.camera(h)
-        s["camera"]["name"] = cam["name"] if cam else ""
+        model.point_at(s["camera"], h, cam["name"] if cam else "")
         self.sm.query_values()
         self.fill(s)
         self.sm.changed()
@@ -634,10 +633,8 @@ class LightPickCard(Card):
         if not s:
             return
         h = self.combo.itemData(i)
-        c = self._entry(s)
-        c["handle"] = h
         light = self.sm.scene.light(h)
-        c["name"] = light["name"] if light else ""
+        model.point_at(self._entry(s), h, light["name"] if light else "")
         self.sm.query_values()
         self.sm.changed()
         self.fill(s)
