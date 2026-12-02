@@ -128,3 +128,7 @@ Before a release, on the package of the release, in a 3ds Max started for the te
 18. **Drawing in a viewport** with the window open: start a line, a rectangle and a tape and cancel each with a
     right-click, several times: 3ds Max does not stop (in 3.0.1 it could close with an access violation), and
     once the object is made or cancelled the cards show the scene as it is.
+19. **Another camera for a setup**: a setup with a camera, saved; choose another camera in the Camera card (and,
+    with Camera Sync on, another in the viewport), then change a setting of another card (an environment's
+    Rotation H, Enter): the viewport keeps the camera chosen (in 3.0.2 it went back to the one before). The same
+    with the sun and the dome chosen in their cards; after saving and opening again, the setup has the new one.

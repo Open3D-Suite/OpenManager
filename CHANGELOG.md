@@ -3,7 +3,7 @@
 What changed for users in each version of OpenManager, newest first. Up to 2.2.2 it was called OpenScene; what
 OpenManager 0.x changed is in the CHANGELOG of OpenManager-Legacy.
 
-## In development
+## 3.0.3 — 2026-12-02
 
 - **Fixed:** after choosing another camera in the Camera card, or with Camera Sync, the viewport went back to the
   camera the setup had before as soon as any setting was changed (an environment's rotation, for one). The same
