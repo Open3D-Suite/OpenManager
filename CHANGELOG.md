@@ -3,6 +3,12 @@
 What changed for users in each version of OpenManager, newest first. Up to 2.2.2 it was called OpenScene; what
 OpenManager 0.x changed is in the CHANGELOG of OpenManager-Legacy.
 
+## In development
+
+- **Fixed:** after choosing another camera in the Camera card, or with Camera Sync, the viewport went back to the
+  camera the setup had before as soon as any setting was changed (an environment's rotation, for one). The same
+  happened to the sun and the dome chosen in their cards.
+
 ## 3.0.2 — 2026-11-27
 
 - **Fixed:** 3ds Max could stop with an *EXCEPTION_ACCESS_VIOLATION* when a line, a rectangle or a tape was

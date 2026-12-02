@@ -728,6 +728,16 @@ def node_refs(s):
     return [s["camera"]] + entries(s["sun"]) + [s["dome"]] + list(s["objects"]["set"])
 
 
+def point_at(ref, handle, name):
+    """A node reference of a setup now points at another node (the camera, sun or dome chosen in a card, or the
+    viewport camera that Camera Sync takes). Its lasting ID was the old node's, so it goes: the scene is asked by ID
+    first, and the next read would take the reference back to the old node. stamp_uids gives it the new node's ID."""
+    if ref.get("handle") != handle:
+        ref.pop("uid", None)
+    ref["handle"] = handle
+    ref["name"] = name
+
+
 def light_uids(s):
     """{str(handle): uid} of the Lights card, which keeps plain handles."""
     if not isinstance(s["lights"].get("uids"), dict):

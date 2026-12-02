@@ -111,6 +111,9 @@ Update it in the same commit as a change that makes it old.
 - Nodes and layers a setup uses carry a lasting ID in their app data (slot `oscn_uidSlot`, "OSID"; never another
   tool's), stamped when the setups are saved (`window.stamp_uids`) and followed by ID, then handle, then name
   (`oscn_resolveNodes`, `model.apply_resolved`, `model.follow_layer_renames`).
+  A reference pointed at another node (a card's camera, sun or dome, Camera Sync) goes through
+  `model.point_at`, which drops the old node's ID; set the handle alone and the next scene read takes the
+  setup back to the old node (`tests/test_choose_node.py`).
 - The author decided that the improvements brought in from OpenManager 0.x are the author's work: it was made under
   the author's direction, so it carries no credit of its own. Never bring its property tables or anything that names
   the reference program.
