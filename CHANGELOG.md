@@ -12,6 +12,10 @@ OpenManager 0.x changed is in the CHANGELOG of OpenManager-Legacy.
   with Corona), Corona Select maps, and whatever map sat in the environment slot (a gradient, a .jpg). It now
   offers the HDRIs (.hdr and .exr), the colour corrections with one of them below, and the sky of the engine (3ds
   Max's Physical Sun & Sky only for an engine without a sky of its own). A map a setup already uses stays listed.
+- **Fixed:** after choosing another HDRI in the Environment card, its settings still showed the title of the HDRI
+  before, and their pencil read that one. And the values of the old HDRI (its rotation, its file when the File row
+  is ticked) were written into the new one; the same with another sun or dome. The settings are now read from the
+  map or light you choose.
 
 ## 3.0.3 — 2026-12-02
 

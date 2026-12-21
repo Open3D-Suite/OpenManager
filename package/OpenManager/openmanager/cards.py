@@ -103,7 +103,7 @@ class PropRows(QtWidgets.QWidget):
         rows = [r for r in rows if r[1]["class"] in self.SHOWN]
         self.store = s["props"] if store is None else store
         self.entry = entry
-        sig = tuple("%s|%s|%s" % (r[0]["name"], r[3] if len(r) > 3 else r[0]["v_class"], r[1]["name"]) for r in rows)
+        sig = model.rows_signature(rows)
         if sig != self.signature:
             self._build(rows)
             self.signature = sig
@@ -634,6 +634,9 @@ class LightPickCard(Card):
             return
         h = self.combo.itemData(i)
         light = self.sm.scene.light(h)
+        if h != self._entry(s).get("handle"):
+            # the settings shown are those of the light chosen now, not the old one's
+            model.forget_values(model.entry_store(s, s[self.KIND], self.tab), self.CARD_ID)
         model.point_at(self._entry(s), h, light["name"] if light else "")
         self.sm.query_values()
         self.sm.changed()
@@ -781,12 +784,19 @@ class EnvironmentCard(Card):
             return
         self.sm.reload_scene()
         e = self._entry(s)
+        self._forget_if_other(s, e, cls, name)
         e.update(cls=cls, name=name)
         if not s["environment"]["enabled"]:
             s["environment"]["enabled"] = True
         self.sm.query_values()
         self.refresh()
         self.sm.changed()
+
+    def _forget_if_other(self, s, e, cls, name):
+        """Another map in this tab: its settings are read from the scene, the old map's are not written into it (the
+        old map's file would replace the new one's)."""
+        if (cls, name) != (e.get("cls"), e.get("name")):
+            model.forget_values(model.entry_store(s, s["environment"], self.tab), self.CARD_ID)
 
     def _fetch_current(self):
         self.sm.reload_scene()
@@ -827,7 +837,9 @@ class EnvironmentCard(Card):
             return
         d = self.combo.itemData(i)
         e = self._entry(s)
-        e["cls"], e["name"] = d.split("|", 1) if d else ("", "")
+        cls, name = d.split("|", 1) if d else ("", "")
+        self._forget_if_other(s, e, cls, name)
+        e["cls"], e["name"] = cls, name
         self.sm.query_values()
         self.sm.changed()
         self.fill(s)

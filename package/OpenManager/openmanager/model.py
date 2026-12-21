@@ -422,6 +422,28 @@ def env_offered(m, engine):
     return False
 
 
+def rows_signature(rows):
+    """What the rows of a card show, to know when they must be built again: the tab, the map each row belongs to (two
+    maps of one class have the same rows but are not the same map) and the setting."""
+    return tuple(
+        (
+            r[0]["name"],
+            r[3] if len(r) > 3 else r[0]["v_class"],
+            r[2].get("name") if len(r) > 2 and r[2] else "",
+            r[1]["name"],
+        )
+        for r in rows
+    )
+
+
+def forget_values(store, card):
+    """Drop the values a tab of a card holds (a sun, a dome, an environment map), so the ones of the light or map
+    chosen in its place are read from the scene instead of the old ones being written into it."""
+    prefix = "%d|" % card
+    for key in [k for k in store if k.startswith(prefix)]:
+        del store[key]
+
+
 def env_rows(m, enabled_rows_):
     """Ticked settings of an environment map and of every map linked below it: (tab, prop, link, key class).
     A second map of the same class (two bitmaps under a select) gets its own key."""
