@@ -84,9 +84,10 @@ class Scene(object):
         return bool(self.env_name) and str(self.env_name).startswith(("OSCN_EnvMix", version0.MIX_PREFIX))
 
     def offered_maps(self, keep=None):
-        """Maps of the Environment list: what it offers, plus the ones in `keep` so a choice never disappears."""
+        """Maps of the Environment list: what it offers (`model.env_offered`), plus the ones in `keep` so a choice
+        never disappears."""
         keep = keep or []
-        return [m for m in self.maps if m.get("offer", True) or (m["class"], m["name"]) in keep]
+        return [m for m in self.maps if model.env_offered(m, self.engine_id) or (m["class"], m["name"]) in keep]
 
     def suns(self):
         return [light for light in self.lights if light["kind"] == "sun"]
@@ -462,6 +463,13 @@ def actions(s, scene, enabled, output_path, rendering, opts=None, rs_default=Non
     r = s["resolution"]
     if r["enabled"]:
         out.append(("res", int(r["width"]), int(r["height"])))
+    # a Sun or Dome card that is switched off in a setup switches off every light of its kind, but only when the card
+    # is in use (shown in the window, for this engine): a card nobody shows must not switch the lights off
+    shown = opts.get("cards_shown")
+
+    def lights_off(card):
+        return shown is not None and card in shown
+
     sun = s["sun"]
     if sun["enabled"]:
         suns = model.entries(sun)
@@ -485,6 +493,8 @@ def actions(s, scene, enabled, output_path, rendering, opts=None, rs_default=Non
                     v = store.get("3|%s|%s" % (t["v_class"], p["name"]))
                     if v is not None:
                         out.append(("node", h, model.light_prop(light, t, p), _value(p, v)))
+    elif lights_off(3):
+        out.append(("sun", (), tuple(sorted(int(light["handle"]) for light in scene.suns()))))
     dome = s["dome"]
     if dome["enabled"]:
         out.append(
@@ -502,6 +512,8 @@ def actions(s, scene, enabled, output_path, rendering, opts=None, rs_default=Non
                     v = stored(4, t, p)
                     if v is not None:
                         out.append(("node", dome["handle"], p["name"], _value(p, v)))
+    elif lights_off(4):
+        out.append(("dome", (), tuple(sorted(int(light["handle"]) for light in scene.domes()))))
     e = s["environment"]
     if e["enabled"]:
         m = scene.map(e.get("cls"), e.get("name")) if e.get("cls") else None

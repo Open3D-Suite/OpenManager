@@ -307,7 +307,7 @@ def prop_key(tab, prop):
 def default_enabled(card):
     if card == 6:
         return [
-            "CoronaBitmap|uAngle",
+            "CoronaBitmap|wAngle",
             "CoronaBitmap|uvwOffset.y",
             "CoronaBitmap|output.output_amount",
             "CoronaSky|intensityMultiplier",
@@ -388,6 +388,60 @@ def env_mix_items(block, find_map):
                 a = 1.0
             out.append((m["class"], m["name"], round(max(0.0, a), 4)))
     return tuple(out)
+
+
+# what the Environment list offers: an HDRI (a bitmap with an .hdr or .exr), a colour correction with one below it, and
+# the sky of the engine (3ds Max's Physical Sun & Sky only for an engine without a sky of its own)
+ENV_BITMAP_CLASSES = ("CoronaBitmap", "VRayHDRI", "VRayBitmap", "FStormBitmap", "Bitmaptexture", "RS_Bitmap")
+ENV_CC_CLASSES = ("CoronaColorCorrect", "Color_Correction", "FStormColorCorrection")
+HDRI_EXTENSIONS = (".hdr", ".exr")
+ENGINE_SKIES = {
+    "corona": "CoronaSky",
+    "vray": "VRaySky",
+    "vraygpu": "VRaySky",
+    "fstorm": "FStormSky",
+    "redshift": "RS_Physical_Sky",
+}
+DEFAULT_SKY = "Physical_Sun___Sky_Environment"
+
+
+def _is_hdri(link):
+    path = str(link.get("path") or "").lower()
+    return link.get("class") in ENV_BITMAP_CLASSES and path.endswith(HDRI_EXTENSIONS)
+
+
+def env_offered(m, engine):
+    """Whether the Environment list offers this map (a dict of the scene read, with its chain of linked maps)."""
+    cls = m.get("class")
+    if cls in SKY_CLASSES:
+        return cls == ENGINE_SKIES.get(engine, DEFAULT_SKY)
+    if cls in ENV_BITMAP_CLASSES:
+        return _is_hdri(m)
+    if cls in ENV_CC_CLASSES:
+        return any(_is_hdri(link) for link in (m.get("chain") or []))
+    return False
+
+
+def rows_signature(rows):
+    """What the rows of a card show, to know when they must be built again: the tab, the map each row belongs to (two
+    maps of one class have the same rows but are not the same map) and the setting."""
+    return tuple(
+        (
+            r[0]["name"],
+            r[3] if len(r) > 3 else r[0]["v_class"],
+            r[2].get("name") if len(r) > 2 and r[2] else "",
+            r[1]["name"],
+        )
+        for r in rows
+    )
+
+
+def forget_values(store, card):
+    """Drop the values a tab of a card holds (a sun, a dome, an environment map), so the ones of the light or map
+    chosen in its place are read from the scene instead of the old ones being written into it."""
+    prefix = "%d|" % card
+    for key in [k for k in store if k.startswith(prefix)]:
+        del store[key]
 
 
 def env_rows(m, enabled_rows_):
@@ -655,7 +709,33 @@ def normalize(s, sid=None):
         s[key]["set"] = [_row(e, template()) for e in s[key]["set"] if isinstance(e, dict) and needs(e)]
     s["lights"]["set"] = [h for h in s["lights"]["set"] if isinstance(h, int) and not isinstance(h, bool)]
     s["xref"]["set"] = [x for x in s["xref"]["set"] if isinstance(x, str)]
+    rename_stored(s["props"])
     return s
+
+
+# settings of the Property Selector whose property name was wrong in older versions: old key -> new key
+RENAMED_PROPS = {"CoronaRenderer|lockSampling": "CoronaRenderer|lockSamplingPattern"}
+
+
+def renamed_keys(keys):
+    """The ticked settings of a card (Property Selector keys), with the names older versions had renamed."""
+    out = []
+    for k in keys:
+        k = RENAMED_PROPS.get(k, k)
+        if k not in out:
+            out.append(k)
+    return out
+
+
+def rename_stored(props):
+    """The values of a setup ("card|class|name"), with the names older versions had renamed."""
+    for key in list(props):
+        card, sep, rest = key.partition("|")
+        new = RENAMED_PROPS.get(rest)
+        if sep and new:
+            v = props.pop(key)
+            props.setdefault("%s|%s" % (card, new), v)
+    return props
 
 
 def _row(e, template):

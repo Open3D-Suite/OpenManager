@@ -3,6 +3,28 @@
 What changed for users in each version of OpenManager, newest first. Up to 2.2.2 it was called OpenScene; what
 OpenManager 0.x changed is in the CHANGELOG of OpenManager-Legacy.
 
+## In development
+
+- **Changed:** a setup with its Sun card switched off now switches off every sun and Daylight of the scene, and one
+  with its Dome card switched off every dome light, instead of leaving them as the setup before left them. Only
+  while the card is shown in the window: a card you do not show leaves the lights alone.
+- **Fixed:** the Environment list offered maps that are no environment: the skies of every engine (a V-Ray Sky
+  with Corona), Corona Select maps, and whatever map sat in the environment slot (a gradient, a .jpg). It now
+  offers the HDRIs (.hdr and .exr), the colour corrections with one of them below, and the sky of the engine (3ds
+  Max's Physical Sun & Sky only for an engine without a sky of its own). A map a setup already uses stays listed.
+- **Fixed:** after choosing another HDRI in the Environment card, its settings still showed the title of the HDRI
+  before, and their pencil read that one. And the values of the old HDRI (its rotation, its file when the File row
+  is ticked) were written into the new one; the same with another sun or dome. The settings are now read from the
+  map or light you choose.
+- **Added:** *W rotation* for the Corona Bitmap in the Environment card (the *W rotation [deg]* of the map, which
+  turns an HDRI around), ticked by default instead of the row that was called *Rotation H*. That one moved the map
+  along U, like an offset; it stays, as *U angle*.
+- **Fixed:** two rows of the Property Selector never did anything: *Gamma* of the 3ds Max Bitmap (gone: that map has
+  no such setting) and *Lock sampling* of Corona (its name was wrong; a setup that had it keeps its value).
+- **Fixed:** the *Rotation* of a V-Ray Dome and the *Matte* settings of V-Ray in the Objects card were never
+  written into the scene (the Listener said why). The rotation now goes through the light's rotation controller, and
+  the matte settings into the object's user properties, where V-Ray keeps them.
+
 ## 3.0.3 — 2026-12-02
 
 - **Fixed:** after choosing another camera in the Camera card, or with Camera Sync, the viewport went back to the

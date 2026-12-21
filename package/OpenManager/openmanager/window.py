@@ -943,7 +943,7 @@ class SceneManager(QtWidgets.QDockWidget):
     def enabled_keys(self, card):
         st = self.settings.setdefault("enabled_props", {})
         keys = st.get(str(card))
-        return keys if keys is not None else model.default_enabled(card)
+        return model.renamed_keys(keys) if keys is not None else model.default_enabled(card)
 
     def enabled_rows(self, card):
         return model.enabled_rows(card, self.scene.engine_id, self.enabled_keys(card))
@@ -1045,8 +1045,10 @@ class SceneManager(QtWidgets.QDockWidget):
                 valid = False
             out_path = path if valid else None
         refused = []
+        opts = self.opts()
+        opts["cards_shown"] = [cid for cid in self.visible_cards() if self.compatible(cid)]
         acts = maxlink.actions(
-            s, self.scene, self.enabled_rows, out_path, rendering, self.opts(), self.rs_default, refused=refused
+            s, self.scene, self.enabled_rows, out_path, rendering, opts, self.rs_default, refused=refused
         )
         fresh = [r for r in refused if r not in self.announced]
         if fresh:
