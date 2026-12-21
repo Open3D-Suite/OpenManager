@@ -16,6 +16,11 @@ OpenManager 0.x changed is in the CHANGELOG of OpenManager-Legacy.
   before, and their pencil read that one. And the values of the old HDRI (its rotation, its file when the File row
   is ticked) were written into the new one; the same with another sun or dome. The settings are now read from the
   map or light you choose.
+- **Added:** *W rotation* for the Corona Bitmap in the Environment card (the *W rotation [deg]* of the map, which
+  turns an HDRI around), ticked by default instead of the row that was called *Rotation H*. That one moved the map
+  along U, like an offset; it stays, as *U angle*.
+- **Fixed:** two rows of the Property Selector never did anything: *Gamma* of the 3ds Max Bitmap (gone: that map has
+  no such setting) and *Lock sampling* of Corona (its name was wrong; a setup that had it keeps its value).
 
 ## 3.0.3 — 2026-12-02
 

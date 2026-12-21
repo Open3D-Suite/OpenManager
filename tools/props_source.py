@@ -281,7 +281,6 @@ TABLES = {
         FN("filename", "File", "Image file"),
         F("coords.U_Offset", "Offset U", "Offset, horizontal (U)", -1, 1, 0, 0.01),
         F("coords.V_Offset", "Offset V", "Offset, vertical (V)", -1, 1, 0, 0.01),
-        F("gamma", "Gamma", "Gamma", 0.1, 5, 1, 0.01),
         F("output.output_amount", "Output", "Output amount (brightness)", 0, 10, 1, 0.01),
     ],
     "max_cc": [
@@ -301,7 +300,8 @@ TABLES = {
     ],
     "corona_bitmap": [
         FN("filename", "File", "Image file"),
-        F("uAngle", "Rotation H", "Rotation, horizontal (degrees)", -360, 360, 0, 0.1),
+        F("wAngle", "W rotation", "W rotation (degrees): turns the HDRI around", -360, 360, 0, 0.1),
+        F("uAngle", "U angle", "U angle (degrees): moves the map along U, like Offset U", -360, 360, 0, 0.1),
         F("uvwOffset.y", "Offset V", "Offset, vertical (V)", -1, 1, 0, 0.01),
         F("filteringBlur", "Blur", "Filtering blur", 0, 100, 0, 0.1),
         F("output.output_amount", "Output", "Output amount (brightness)", 0, 10, 1, 0.01),
@@ -552,6 +552,6 @@ TABLES["corona_render"] += [
     INT("denoise_filterType", "Denoiser", "Denoiser (0 none, 1 high quality, 2 NVIDIA, 3 Intel)", 0, 3),
     F("denoise_blendAmount", "Denoise amount", "Denoise amount", 0, 1, 0.65, 0.01),
     INT("shading_secondarySolver", "Secondary GI", "Secondary GI solver (0 path tracing, 3 UHD cache)", 0, 4, 3),
-    B("lockSampling", "Lock sampling", "Lock the sampling pattern"),
+    B("lockSamplingPattern", "Lock sampling", "Lock the sampling pattern"),
     INT("system_numThreads", "Threads", "Render threads (0 = all)", 0, 256),
 ]

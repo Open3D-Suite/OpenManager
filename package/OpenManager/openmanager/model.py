@@ -307,7 +307,7 @@ def prop_key(tab, prop):
 def default_enabled(card):
     if card == 6:
         return [
-            "CoronaBitmap|uAngle",
+            "CoronaBitmap|wAngle",
             "CoronaBitmap|uvwOffset.y",
             "CoronaBitmap|output.output_amount",
             "CoronaSky|intensityMultiplier",
@@ -709,7 +709,33 @@ def normalize(s, sid=None):
         s[key]["set"] = [_row(e, template()) for e in s[key]["set"] if isinstance(e, dict) and needs(e)]
     s["lights"]["set"] = [h for h in s["lights"]["set"] if isinstance(h, int) and not isinstance(h, bool)]
     s["xref"]["set"] = [x for x in s["xref"]["set"] if isinstance(x, str)]
+    rename_stored(s["props"])
     return s
+
+
+# settings of the Property Selector whose property name was wrong in older versions: old key -> new key
+RENAMED_PROPS = {"CoronaRenderer|lockSampling": "CoronaRenderer|lockSamplingPattern"}
+
+
+def renamed_keys(keys):
+    """The ticked settings of a card (Property Selector keys), with the names older versions had renamed."""
+    out = []
+    for k in keys:
+        k = RENAMED_PROPS.get(k, k)
+        if k not in out:
+            out.append(k)
+    return out
+
+
+def rename_stored(props):
+    """The values of a setup ("card|class|name"), with the names older versions had renamed."""
+    for key in list(props):
+        card, sep, rest = key.partition("|")
+        new = RENAMED_PROPS.get(rest)
+        if sep and new:
+            v = props.pop(key)
+            props.setdefault("%s|%s" % (card, new), v)
+    return props
 
 
 def _row(e, template):

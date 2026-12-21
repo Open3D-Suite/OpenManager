@@ -943,7 +943,7 @@ class SceneManager(QtWidgets.QDockWidget):
     def enabled_keys(self, card):
         st = self.settings.setdefault("enabled_props", {})
         keys = st.get(str(card))
-        return keys if keys is not None else model.default_enabled(card)
+        return model.renamed_keys(keys) if keys is not None else model.default_enabled(card)
 
     def enabled_rows(self, card):
         return model.enabled_rows(card, self.scene.engine_id, self.enabled_keys(card))
