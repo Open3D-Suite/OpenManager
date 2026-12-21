@@ -21,6 +21,9 @@ OpenManager 0.x changed is in the CHANGELOG of OpenManager-Legacy.
   along U, like an offset; it stays, as *U angle*.
 - **Fixed:** two rows of the Property Selector never did anything: *Gamma* of the 3ds Max Bitmap (gone: that map has
   no such setting) and *Lock sampling* of Corona (its name was wrong; a setup that had it keeps its value).
+- **Fixed:** the *Rotation* of a V-Ray Dome and the *Matte* settings of V-Ray in the Objects card were never
+  written into the scene (the Listener said why). The rotation now goes through the light's rotation controller, and
+  the matte settings into the object's user properties, where V-Ray keeps them.
 
 ## 3.0.3 — 2026-12-02
 

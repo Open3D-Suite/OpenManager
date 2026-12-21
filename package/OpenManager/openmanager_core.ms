@@ -562,6 +562,22 @@ fn oscn_layerUids =
 -- ---------------------------------------------------------------- reading and writing properties
 
 global oscn_setPath
+-- one step of a property path. A node's rotation, position or scale followed by more of the path is its controller
+-- (rotation.z_rotation is the Z of an Euler XYZ, in degrees): getProperty gives the value (a quat), with nothing below
+fn oscn_step obj key more =
+(
+    if (more and isValidNode obj and (findItem #(#rotation, #position, #scale) key) > 0) then
+    (
+        case key of
+        (
+            #rotation: obj.rotation.controller
+            #position: obj.position.controller
+            #scale: obj.scale.controller
+        )
+    )
+    else getProperty obj key
+)
+
 fn oscn_setPath obj parts idx val =
 (
     local key = parts[idx] as name
@@ -571,7 +587,7 @@ fn oscn_setPath obj parts idx val =
     )
     else
     (
-        local sub = getProperty obj key
+        local sub = oscn_step obj key true
         oscn_setPath sub parts (idx + 1) val
         -- plain values come back as copies and have to be written back
         if (isKindOf sub Point3 or isKindOf sub Point2 or isKindOf sub Color or isKindOf sub Point4) do setProperty obj key sub
@@ -581,12 +597,14 @@ fn oscn_setPath obj parts idx val =
 global oscn_getPath
 fn oscn_getPath obj parts idx =
 (
-    local sub = getProperty obj (parts[idx] as name)
+    local sub = oscn_step obj (parts[idx] as name) (idx < parts.count)
     if (idx == parts.count) then sub else (oscn_getPath sub parts (idx + 1))
 )
 
 -- the Daylight's date and time come as plain numbers from their controller, not as sub-objects
 fn oscn_cleanProp prop = (if (matchPattern prop pattern:"controller.solar_*.controller.value") then (substituteString prop ".controller.value" "") else prop)
+
+fn oscn_isVRayObjectProp prop = (matchPattern prop pattern:"VRay_*" and (findString prop ".") == undefined)
 
 global oscn_set
 fn oscn_set obj prop val =
@@ -596,6 +614,11 @@ fn oscn_set obj prop val =
     if (isValidNode obj and isGroupHead obj and ((classof obj) as string) != "DaylightAssemblyHead") then
     (
         for c in obj.children do oscn_set c prop val
+    )
+    -- V-Ray keeps the object settings of a node (matte, ...) in its user properties, not as properties
+    else if (isValidNode obj and (oscn_isVRayObjectProp prop)) then
+    (
+        if ((getUserProp obj prop) != val) do setUserProp obj prop val
     )
     else
     (
@@ -611,6 +634,11 @@ fn oscn_set obj prop val =
 fn oscn_get obj prop =
 (
     if (obj == undefined) do return "<none>"
+    if (isValidNode obj and (oscn_isVRayObjectProp prop)) do
+    (
+        local u = getUserProp obj prop
+        return (if (u == undefined or (findItem #(BooleanClass, Integer, Float) (classof u)) == 0) then "<none>" else u)
+    )
     try
     (
         local v = oscn_getPath obj (filterString (oscn_cleanProp prop) ".") 1
