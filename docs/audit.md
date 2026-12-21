@@ -130,5 +130,17 @@ Before a release, on the package of the release, in a 3ds Max started for the te
     once the object is made or cancelled the cards show the scene as it is.
 19. **Another camera for a setup**: a setup with a camera, saved; choose another camera in the Camera card (and,
     with Camera Sync on, another in the viewport), then change a setting of another card (an environment's
-    Rotation H, Enter): the viewport keeps the camera chosen (in 3.0.2 it went back to the one before). The same
+    W rotation, Enter): the viewport keeps the camera chosen (in 3.0.2 it went back to the one before). The same
     with the sun and the dome chosen in their cards; after saving and opening again, the setup has the new one.
+20. **Sun and Dome cards off**: with the Sun card shown, a setup with it switched off switches off every sun and
+    Daylight, and one with a sun chosen switches on only that one; the same with the Dome card (V-Ray). With the
+    card hidden from the window, applying a setup leaves the lights as they are.
+21. **The Environment list**: with Corona, a scene with an .hdr and an .exr in Corona Bitmaps, a Color Correct over
+    one of them, a Color Correct over a .jpg, a Corona Select, a Corona Sky and a V-Ray Sky, and a gradient in the
+    environment slot: the list offers the two HDRIs, the Color Correct over the HDRI and the Corona Sky, nothing else.
+22. **Another HDRI in a tab**: with W rotation and File ticked, choose one HDRI, set its W rotation, then choose
+    another: the title above the rows names the new one, the rows show its own rotation and file, the pencil reads
+    it, and the new HDRI keeps its own file. W rotation turns the HDRI around (the map's *W rotation [deg]*), and U
+    angle moves it along U. The same with another sun in the Sun card.
+23. **V-Ray**: a V-Ray Dome with Rotation ticked turns when the value changes; an object in the Objects card with
+    the V-Ray Matte settings ticked renders as a matte.
