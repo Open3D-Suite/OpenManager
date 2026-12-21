@@ -3,6 +3,12 @@
 What changed for users in each version of OpenManager, newest first. Up to 2.2.2 it was called OpenScene; what
 OpenManager 0.x changed is in the CHANGELOG of OpenManager-Legacy.
 
+## In development
+
+- **Changed:** a setup with its Sun card switched off now switches off every sun and Daylight of the scene, and one
+  with its Dome card switched off every dome light, instead of leaving them as the setup before left them. Only
+  while the card is shown in the window: a card you do not show leaves the lights alone.
+
 ## 3.0.3 — 2026-12-02
 
 - **Fixed:** after choosing another camera in the Camera card, or with Camera Sync, the viewport went back to the

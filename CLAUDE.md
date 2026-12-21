@@ -118,8 +118,10 @@ Update it in the same commit as a change that makes it old.
   the author's direction, so it carries no credit of its own. Never bring its property tables or anything that names
   the reference program.
 - Layers and Objects show one list for all setups (`model.shared_rows`, `cards.share_rows`, `window.share_lists`);
-  each setup keeps its own values. Decided by the author: the scene state carries over between setups, and Corona
-  Interactive is not stopped when a setup is applied (`ipr_corona_restart`, off by default).
+  each setup keeps its own values. Decided by the author: the scene state carries over between setups, except the
+  lights of a Sun or Dome card switched off in a setup, which are all switched off while that card is shown
+  (`opts["cards_shown"]` in `maxlink.actions`); and Corona Interactive is not stopped when a setup is applied
+  (`ipr_corona_restart`, off by default).
 - Files: settings in `%APPDATA%\Open3D\OpenManager`, everything else in `%LOCALAPPDATA%\Open3D\OpenManager`, always
   through `folders.py`. They are 0.x's folders too: this version's names (`folders.SETTINGS_FILES`,
   `HDRI_PREVIEWS`...) are never those of 0.x (`version0.SETTINGS_FILE`..., `version0.HDRI`). The interface is in

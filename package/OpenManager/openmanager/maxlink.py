@@ -462,6 +462,13 @@ def actions(s, scene, enabled, output_path, rendering, opts=None, rs_default=Non
     r = s["resolution"]
     if r["enabled"]:
         out.append(("res", int(r["width"]), int(r["height"])))
+    # a Sun or Dome card that is switched off in a setup switches off every light of its kind, but only when the card
+    # is in use (shown in the window, for this engine): a card nobody shows must not switch the lights off
+    shown = opts.get("cards_shown")
+
+    def lights_off(card):
+        return shown is not None and card in shown
+
     sun = s["sun"]
     if sun["enabled"]:
         suns = model.entries(sun)
@@ -485,6 +492,8 @@ def actions(s, scene, enabled, output_path, rendering, opts=None, rs_default=Non
                     v = store.get("3|%s|%s" % (t["v_class"], p["name"]))
                     if v is not None:
                         out.append(("node", h, model.light_prop(light, t, p), _value(p, v)))
+    elif lights_off(3):
+        out.append(("sun", (), tuple(sorted(int(light["handle"]) for light in scene.suns()))))
     dome = s["dome"]
     if dome["enabled"]:
         out.append(
@@ -502,6 +511,8 @@ def actions(s, scene, enabled, output_path, rendering, opts=None, rs_default=Non
                     v = stored(4, t, p)
                     if v is not None:
                         out.append(("node", dome["handle"], p["name"], _value(p, v)))
+    elif lights_off(4):
+        out.append(("dome", (), tuple(sorted(int(light["handle"]) for light in scene.domes()))))
     e = s["environment"]
     if e["enabled"]:
         m = scene.map(e.get("cls"), e.get("name")) if e.get("cls") else None
