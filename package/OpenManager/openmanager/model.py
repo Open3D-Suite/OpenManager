@@ -390,6 +390,38 @@ def env_mix_items(block, find_map):
     return tuple(out)
 
 
+# what the Environment list offers: an HDRI (a bitmap with an .hdr or .exr), a colour correction with one below it, and
+# the sky of the engine (3ds Max's Physical Sun & Sky only for an engine without a sky of its own)
+ENV_BITMAP_CLASSES = ("CoronaBitmap", "VRayHDRI", "VRayBitmap", "FStormBitmap", "Bitmaptexture", "RS_Bitmap")
+ENV_CC_CLASSES = ("CoronaColorCorrect", "Color_Correction", "FStormColorCorrection")
+HDRI_EXTENSIONS = (".hdr", ".exr")
+ENGINE_SKIES = {
+    "corona": "CoronaSky",
+    "vray": "VRaySky",
+    "vraygpu": "VRaySky",
+    "fstorm": "FStormSky",
+    "redshift": "RS_Physical_Sky",
+}
+DEFAULT_SKY = "Physical_Sun___Sky_Environment"
+
+
+def _is_hdri(link):
+    path = str(link.get("path") or "").lower()
+    return link.get("class") in ENV_BITMAP_CLASSES and path.endswith(HDRI_EXTENSIONS)
+
+
+def env_offered(m, engine):
+    """Whether the Environment list offers this map (a dict of the scene read, with its chain of linked maps)."""
+    cls = m.get("class")
+    if cls in SKY_CLASSES:
+        return cls == ENGINE_SKIES.get(engine, DEFAULT_SKY)
+    if cls in ENV_BITMAP_CLASSES:
+        return _is_hdri(m)
+    if cls in ENV_CC_CLASSES:
+        return any(_is_hdri(link) for link in (m.get("chain") or []))
+    return False
+
+
 def env_rows(m, enabled_rows_):
     """Ticked settings of an environment map and of every map linked below it: (tab, prop, link, key class).
     A second map of the same class (two bitmaps under a select) gets its own key."""

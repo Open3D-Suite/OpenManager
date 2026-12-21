@@ -84,9 +84,10 @@ class Scene(object):
         return bool(self.env_name) and str(self.env_name).startswith(("OSCN_EnvMix", version0.MIX_PREFIX))
 
     def offered_maps(self, keep=None):
-        """Maps of the Environment list: what it offers, plus the ones in `keep` so a choice never disappears."""
+        """Maps of the Environment list: what it offers (`model.env_offered`), plus the ones in `keep` so a choice
+        never disappears."""
         keep = keep or []
-        return [m for m in self.maps if m.get("offer", True) or (m["class"], m["name"]) in keep]
+        return [m for m in self.maps if model.env_offered(m, self.engine_id) or (m["class"], m["name"]) in keep]
 
     def suns(self):
         return [light for light in self.lights if light["kind"] == "sun"]

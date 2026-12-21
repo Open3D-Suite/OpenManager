@@ -296,8 +296,9 @@ fn oscn_mapsNamed cls nm =
     same
 )
 
--- maps the Environment card knows about, as #(maps, offered). Offered in the list: skies, bitmaps with an .hdr, and
--- colour corrections / selects with such a bitmap linked below. The others (.exr) are kept so a setup using one still works.
+-- maps the Environment card knows about, as #(maps, offered): skies, bitmaps with an .hdr or .exr, the maps with such a
+-- bitmap linked below, and the map in the environment slot, so a setup using any of them still works. What the list
+-- offers of them is decided on the Python side (model.env_offered); "offered" here is only a first guess.
 global oscn_skyClasses = #("CoronaSky", "VRaySky", "FStormSky", "Physical_Sun___Sky_Environment", "RS_Physical_Sky")
 
 fn oscn_envMaps maps:undefined =

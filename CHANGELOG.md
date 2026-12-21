@@ -8,6 +8,10 @@ OpenManager 0.x changed is in the CHANGELOG of OpenManager-Legacy.
 - **Changed:** a setup with its Sun card switched off now switches off every sun and Daylight of the scene, and one
   with its Dome card switched off every dome light, instead of leaving them as the setup before left them. Only
   while the card is shown in the window: a card you do not show leaves the lights alone.
+- **Fixed:** the Environment list offered maps that are no environment: the skies of every engine (a V-Ray Sky
+  with Corona), Corona Select maps, and whatever map sat in the environment slot (a gradient, a .jpg). It now
+  offers the HDRIs (.hdr and .exr), the colour corrections with one of them below, and the sky of the engine (3ds
+  Max's Physical Sun & Sky only for an engine without a sky of its own). A map a setup already uses stays listed.
 
 ## 3.0.3 — 2026-12-02
 
