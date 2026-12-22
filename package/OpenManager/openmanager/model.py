@@ -307,7 +307,7 @@ def prop_key(tab, prop):
 def default_enabled(card):
     if card == 6:
         return [
-            "CoronaBitmap|wAngle",
+            "CoronaBitmap|uAngle",
             "CoronaBitmap|uvwOffset.y",
             "CoronaBitmap|output.output_amount",
             "CoronaSky|intensityMultiplier",

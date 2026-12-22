@@ -3,6 +3,13 @@
 What changed for users in each version of OpenManager, newest first. Up to 2.2.2 it was called OpenScene; what
 OpenManager 0.x changed is in the CHANGELOG of OpenManager-Legacy.
 
+## In development
+
+- **Fixed:** the Corona Bitmap row that turns an HDRI around, the *Rotation [deg]* of its Environment Mapping, was
+  called *U angle* in 3.1.0 and no longer ticked by default. It is *Rotation* now, ticked by default; Corona keeps it
+  as the map's Offset U, so that number changes with it. *W rotation*, which turns the image itself, stays as a row
+  you can tick.
+
 ## 3.1.0 — 2026-12-21
 
 - **Changed:** a setup with its Sun card switched off now switches off every sun and Daylight of the scene, and one
