@@ -300,8 +300,9 @@ TABLES = {
     ],
     "corona_bitmap": [
         FN("filename", "File", "Image file"),
-        F("wAngle", "W rotation", "W rotation (degrees): turns the HDRI around", -360, 360, 0, 0.1),
-        F("uAngle", "U angle", "U angle (degrees): moves the map along U, like Offset U", -360, 360, 0, 0.1),
+        # Environment Mapping's Rotation [deg]; the map keeps it as Offset U (360 degrees = 1)
+        F("uAngle", "Rotation", "Environment rotation (degrees): turns the HDRI around", -360, 360, 0, 0.1),
+        F("wAngle", "W rotation", "UVW Mapping's W rotation (degrees): turns the image itself", -360, 360, 0, 0.1),
         F("uvwOffset.y", "Offset V", "Offset, vertical (V)", -1, 1, 0, 0.01),
         F("filteringBlur", "Blur", "Filtering blur", 0, 100, 0, 0.1),
         F("output.output_amount", "Output", "Output amount (brightness)", 0, 10, 1, 0.01),

@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Property names of the Property Selector checked against 3ds Max 2026 (Corona and V-Ray 7): a wrong name is a row
-that never does anything. Corona Bitmap: wAngle is the "W rotation" that turns an HDRI, uAngle moves it along U
-(uAngle 30 puts uvwOffset.x at 0.083). Bitmaptexture has no gamma; the Corona renderer's sampling lock is
-lockSamplingPattern. An older name ticked or stored in a setup is read under its new one."""
+that never does anything. Corona Bitmap: uAngle is the "Rotation [deg]" of its Environment Mapping, which turns an
+HDRI around (the map keeps it as Offset U: uAngle 90 puts uvwOffset.x at 0.25), and wAngle the "W rotation [deg]" of
+its UVW Mapping. Bitmaptexture has no gamma; the Corona renderer's sampling lock is lockSamplingPattern. An older name
+ticked or stored in a setup is read under its new one."""
 
 import unittest
 
@@ -14,12 +15,12 @@ def names(v_class):
 
 
 class PropertyNames(unittest.TestCase):
-    def test_the_corona_bitmap_turns_with_w_and_says_what_u_does(self):
+    def test_the_corona_bitmap_turns_with_the_environment_rotation(self):
         rows = {p["name"]: p for t in model.all_tabs() if t["v_class"] == "CoronaBitmap" for p in t["props"]}
+        self.assertEqual(rows["uAngle"]["short"], "Rotation")
         self.assertEqual(rows["wAngle"]["short"], "W rotation")
-        self.assertNotIn("Rotation", rows["uAngle"]["short"])
-        self.assertIn("CoronaBitmap|wAngle", model.default_enabled(6))
-        self.assertNotIn("CoronaBitmap|uAngle", model.default_enabled(6))
+        self.assertIn("CoronaBitmap|uAngle", model.default_enabled(6))
+        self.assertNotIn("CoronaBitmap|wAngle", model.default_enabled(6))
 
     def test_names_3ds_max_does_not_have_are_not_offered(self):
         self.assertNotIn("gamma", names("Bitmaptexture"))

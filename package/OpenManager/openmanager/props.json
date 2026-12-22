@@ -2643,10 +2643,10 @@
         "enabled": false
       },
       {
-        "name": "wAngle",
+        "name": "uAngle",
         "class": "Float",
-        "short": "W rotation",
-        "long": "W rotation (degrees): turns the HDRI around",
+        "short": "Rotation",
+        "long": "Environment rotation (degrees): turns the HDRI around",
         "value": 0,
         "enabled": false,
         "min": -360,
@@ -2654,10 +2654,10 @@
         "step": 0.1
       },
       {
-        "name": "uAngle",
+        "name": "wAngle",
         "class": "Float",
-        "short": "U angle",
-        "long": "U angle (degrees): moves the map along U, like Offset U",
+        "short": "W rotation",
+        "long": "UVW Mapping's W rotation (degrees): turns the image itself",
         "value": 0,
         "enabled": false,
         "min": -360,
